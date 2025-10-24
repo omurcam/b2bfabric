@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand-primary: 56 99 224;
+    --color-brand-primary-dark: 42 79 192;
+    --color-brand-secondary: 255 102 128;
+    --color-brand-accent: 76 217 187;
+    --color-brand-success: 16 185 129;
+    --color-brand-warning: 245 158 11;
+    --color-brand-error: 239 68 68;
+    --color-brand-info: 59 130 246;
+
+    --color-surface: 255 255 255;
+    --color-surface-secondary: 249 250 251;
+    --color-surface-tertiary: 243 244 246;
+    --color-body: 17 24 39;
+    --color-body-secondary: 71 85 105;
+    --color-body-tertiary: 148 163 184;
+    --color-border: 226 232 240;
+    --color-border-hover: 203 213 225;
+
+    --font-family-sans: var(--font-sans-latin), system-ui, sans-serif;
+    --font-family-display: var(--font-sans-latin), 'Segoe UI', sans-serif;
+
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-pill: 9999px;
+
+    --shadow-soft: 0 10px 30px 0 rgb(15 23 42 / 6%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-surface: 15 23 42;
+      --color-surface-secondary: 22 30 48;
+      --color-surface-tertiary: 30 41 59;
+      --color-body: 241 245 249;
+      --color-body-secondary: 203 213 225;
+      --color-body-tertiary: 148 163 184;
+      --color-border: 61 72 94;
+      --color-border-hover: 99 113 133;
+
+      --shadow-soft: 0 20px 40px 0 rgb(2 6 23 / 35%);
+    }
+  }
+
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+  }
+
+  html[dir='rtl'] {
+    --font-family-sans:
+      var(--font-sans-arabic), var(--font-sans-latin), system-ui, sans-serif;
+    --font-family-display:
+      var(--font-sans-arabic), var(--font-sans-latin), 'Segoe UI', sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-surface text-body font-sans;
+    font-family: var(--font-family-sans);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgb(var(--color-brand-primary) / 0.2);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  [dir='rtl'] .rtl-mirror {
+    transform: scaleX(-1);
+  }
+}
